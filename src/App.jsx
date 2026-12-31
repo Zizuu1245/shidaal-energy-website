@@ -215,7 +215,7 @@ function Values() {
 
 function Identity() {
   return (
-    <section className="identity" id="about" data-segment="07">
+    <section className="identity" id="identity" data-segment="07">
       <div className="identity-copy">
         <h2>
           Rooted in Somalia.
@@ -290,8 +290,7 @@ function ValueChain() {
         "Production involves extracting, processing and managing hydrocarbons through efficient, safe and responsible operations.",
       detail:
         "Operational priorities include production optimisation, asset integrity, safety, environmental management and operational reliability.",
-      image:
-        "https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&w=1200&q=85",
+      image: "/hero-offshore.jpg",
       icon: "▤"
     },
     {
