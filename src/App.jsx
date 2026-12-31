@@ -257,6 +257,7 @@ function Footer() {
 function ValueChain() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [expandedIndex, setExpandedIndex] = useState(null);
+  const [panelExpanded, setPanelExpanded] = useState(false);
 
   const items = [
     {
@@ -310,6 +311,13 @@ function ValueChain() {
 
   const activeItem = items[activeIndex];
 
+  const expandedDetails = {
+    "01": ["Geological and geophysical assessment", "Seismic data acquisition and interpretation", "Basin screening and prospect evaluation"],
+    "02": ["Concept selection and field development planning", "Engineering, drilling and infrastructure design", "Capital planning and technical partner coordination"],
+    "03": ["Safe and efficient resource extraction", "Production monitoring and optimisation", "Asset integrity and environmental management"],
+    "04": ["Pipeline and transportation networks", "Storage, terminals and export facilities", "Reliable connections to regional and international markets"]
+  }[activeItem.number];
+
   return (
     <section className="value-chain" id="about" data-segment="03">
       <div className="spotlight-heading">
@@ -339,6 +347,7 @@ function ValueChain() {
               onClick={() => {
                 setActiveIndex(index);
                 setExpandedIndex(expandedIndex === index ? null : index);
+                setPanelExpanded(false);
               }}
               aria-expanded={expandedIndex === index}
               aria-controls={`value-chain-detail-${item.number}`}
@@ -369,7 +378,7 @@ function ValueChain() {
           ))}
         </div>
 
-        <article className="spotlight-panel" key={activeItem.number}>
+        <article className={`spotlight-panel ${panelExpanded ? "panel-expanded" : ""}`} key={activeItem.number}>
           <div
             className="spotlight-image"
             style={{
@@ -394,9 +403,26 @@ function ValueChain() {
               {activeItem.detail}
             </p>
 
-            <a href="#operations" className="spotlight-learn-more">
-              Learn more <span>→</span>
-            </a>
+            <button
+              type="button"
+              className="spotlight-learn-more"
+              onClick={() => setPanelExpanded(!panelExpanded)}
+              aria-expanded={panelExpanded}
+            >
+              {panelExpanded ? "Show less" : "Explore activities"}
+              <span>{panelExpanded ? "−" : "＋"}</span>
+            </button>
+
+            {panelExpanded && (
+              <div className="spotlight-expanded-content">
+                <h4>Key activities</h4>
+                <ul>
+                  {expandedDetails.map((detail) => (
+                    <li key={detail}>{detail}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </article>
 
