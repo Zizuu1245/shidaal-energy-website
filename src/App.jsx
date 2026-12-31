@@ -256,6 +256,7 @@ function Footer() {
 
 function ValueChain() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [expandedIndex, setExpandedIndex] = useState(null);
 
   const items = [
     {
@@ -334,10 +335,13 @@ function ValueChain() {
               className={`spotlight-nav-item ${
                 activeIndex === index ? "active" : ""
               }`}
-              onMouseEnter={() => setActiveIndex(index)}
               onFocus={() => setActiveIndex(index)}
-              onClick={() => setActiveIndex(index)}
-              aria-pressed={activeIndex === index}
+              onClick={() => {
+                setActiveIndex(index);
+                setExpandedIndex(expandedIndex === index ? null : index);
+              }}
+              aria-expanded={expandedIndex === index}
+              aria-controls={`value-chain-detail-${item.number}`}
             >
               <span className="spotlight-dot" />
 
@@ -345,11 +349,22 @@ function ValueChain() {
                 {item.icon}
               </span>
 
-              <span className="spotlight-nav-title">
-                {item.title}
+              <span className="spotlight-nav-copy">
+                <span className="spotlight-nav-title">{item.title}</span>
+                {expandedIndex === index && (
+                  <span
+                    className="spotlight-nav-expanded"
+                    id={`value-chain-detail-${item.number}`}
+                  >
+                    {item.subtitle}
+                    <span className="spotlight-nav-extra">{item.detail}</span>
+                  </span>
+                )}
               </span>
 
-              <span className="spotlight-nav-arrow">→</span>
+              <span className="spotlight-nav-arrow">
+                {expandedIndex === index ? "−" : "+"}
+              </span>
             </button>
           ))}
         </div>
