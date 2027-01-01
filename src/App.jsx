@@ -260,167 +260,123 @@ function ValueChain() {
 
   const items = [
     {
-      number: "01",
-      title: "Exploration",
-      subtitle: "Identify the opportunity",
-      description:
-        "Exploration is the first stage of the energy value chain. Geological studies, seismic analysis and technical evaluation help identify and assess potential hydrocarbon resources.",
-      detail:
-        "The work moves from understanding a basin to evaluating prospects and determining whether further investment is justified.",
-      activities: ["Geological and geophysical assessment", "Seismic data acquisition and interpretation", "Basin screening and prospect evaluation"],
-      image:
-        "https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=1200&q=85",
-      icon: "⌁"
+      number: "01", title: "Exploration", subtitle: "Identify the opportunity",
+      description: "Exploration is the first stage of the energy value chain. Geological studies, seismic analysis and technical evaluation help identify and assess potential hydrocarbon resources.",
+      detail: "The work moves from understanding a basin to evaluating prospects and determining whether further investment is justified.",
+      activities: ["Geological and geophysical studies", "Seismic data acquisition and interpretation", "Basin analysis and resource estimation", "Prospect identification and ranking", "Technical and commercial evaluation"],
+      outputs: ["Prospect portfolio", "Resource estimates and uncertainty ranges", "Exploration recommendations", "Investment decision support"],
+      image: "https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=1600&q=90", icon: "⌁"
     },
     {
-      number: "02",
-      title: "Development",
-      subtitle: "Prepare the project",
-      description:
-        "When a discovery is commercially viable, development planning turns it into a project that can be engineered, financed and built.",
-      detail:
-        "This stage connects technical feasibility with investment decisions, project design and the infrastructure required for future operations.",
-      activities: ["Field development and concept planning", "Engineering, drilling and facility design", "Capital planning and partner coordination"],
-      image:
-        "https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=1200&q=85",
-      icon: "♜"
+      number: "02", title: "Development", subtitle: "Prepare the project",
+      description: "When a discovery is commercially viable, development planning turns it into a project that can be engineered, financed and built.",
+      detail: "This stage connects technical feasibility with investment decisions, project design and the infrastructure required for future operations.",
+      activities: ["Field development and concept planning", "Engineering and facility design", "Drilling and completion planning", "Capital planning and partner coordination", "Project execution preparation"],
+      outputs: ["Field development plan", "Engineering and facility concepts", "Project cost and schedule estimates", "Development decision support"],
+      image: "https://images.unsplash.com/photo-1513828583688-c52646b8b5c3?auto=format&fit=crop&w=1600&q=90", icon: "♜"
     },
     {
-      number: "03",
-      title: "Production",
-      subtitle: "Bring resources to market",
-      description:
-        "Production is the stage at which hydrocarbons are extracted, processed and managed through safe, reliable and efficient operations.",
-      detail:
-        "Performance depends on disciplined operations, asset integrity, workforce safety and responsible environmental management.",
-      activities: ["Safe and efficient resource extraction", "Production monitoring and optimisation", "Asset integrity and environmental management"],
-      image: "/hero-offshore.jpg",
-      icon: "▤"
+      number: "03", title: "Production", subtitle: "Bring resources to market",
+      description: "Production is the stage at which hydrocarbons are extracted, processed and managed through safe, reliable and efficient operations.",
+      detail: "Performance depends on disciplined operations, asset integrity, workforce safety and responsible environmental management.",
+      activities: ["Safe and efficient resource extraction", "Production monitoring and optimisation", "Well and facility operations", "Asset integrity and maintenance", "Environmental and safety management"],
+      outputs: ["Produced hydrocarbons", "Production performance reporting", "Asset integrity and maintenance plans", "Operational and safety performance records"],
+      image: "/hero-offshore.jpg", icon: "▤"
     },
     {
-      number: "04",
-      title: "Infrastructure",
-      subtitle: "Move energy to customers",
-      description:
-        "Infrastructure connects production to demand through the facilities and networks used to transport, store and deliver energy.",
-      detail:
-        "Pipelines, terminals, storage and transportation links help connect resources with domestic, regional and international markets.",
-      activities: ["Pipeline and transportation networks", "Storage, terminals and export facilities", "Connections to regional and international markets"],
-      image:
-        "https://images.unsplash.com/photo-1513828583688-c52646b8b5c3?auto=format&fit=crop&w=1200&q=85",
-      icon: "♧"
+      number: "04", title: "Infrastructure", subtitle: "Move energy to customers",
+      description: "Infrastructure connects production to demand through the facilities and networks used to transport, store and deliver energy.",
+      detail: "Pipelines, terminals, storage and transportation links help connect resources with domestic, regional and international markets.",
+      activities: ["Pipeline and transportation networks", "Storage and terminal facilities", "Export and logistics planning", "Market and customer connections", "Infrastructure operations and integrity"],
+      outputs: ["Transportation and logistics concepts", "Storage and terminal requirements", "Market access and export pathways", "Infrastructure development priorities"],
+      image: "https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&w=1600&q=90", icon: "♧"
     }
   ];
 
   const activeItem = items[activeIndex];
 
   return (
-    <section className="value-chain" id="about" data-segment="03">
-      <div className="spotlight-heading">
-        <div>
-          <span className="value-chain-eyebrow">OUR VALUE CHAIN</span>
-          <h2>Across the energy value chain.</h2>
-        </div>
-        <p>
-          From identifying potential resources to connecting energy with markets,
-          each stage builds on the one before it.
-        </p>
-      </div>
-
-      <div className="spotlight-layout">
-        <div className="spotlight-navigation" aria-label="Energy value chain stages">
-          <div className="spotlight-track" />
-          {items.map((item, index) => (
-            <button
-              key={item.number}
-              type="button"
-              className={`spotlight-nav-item ${activeIndex === index ? "active" : ""}`}
-              onClick={() => {
-                setActiveIndex(index);
-                setPanelExpanded(false);
-              }}
-              aria-pressed={activeIndex === index}
-            >
-              <span className="spotlight-dot" />
-              <span className="spotlight-step-number">{item.number}</span>
-              <span className="spotlight-nav-copy">
-                <span className="spotlight-nav-title">{item.title}</span>
-                <span className="spotlight-nav-subtitle">{item.subtitle}</span>
-              </span>
-              <span className="spotlight-nav-arrow" aria-hidden="true">→</span>
-            </button>
-          ))}
-          <div className="spotlight-sequence-note">SELECT A STAGE TO EXPLORE</div>
-        </div>
-
-        <article className={`spotlight-panel ${panelExpanded ? "panel-expanded" : ""}`} key={activeItem.number}>
-          <div
-            className="spotlight-image"
-            style={{ backgroundImage: `url("${activeItem.image}")` }}
-          >
-            <span className="spotlight-image-number">
-              STAGE {activeItem.number} <span>/ 04</span>
-            </span>
-          </div>
-
-          <div className="spotlight-information">
-            <div className="spotlight-stage-progress">
-              <span>VALUE CHAIN</span>
-              <span>{activeItem.number} — 04</span>
+    <section className={"value-chain " + (panelExpanded ? "value-chain-expanded" : "")} id="about" data-segment="03">
+      {!panelExpanded ? (
+        <>
+          <div className="spotlight-heading">
+            <div>
+              <span className="value-chain-eyebrow">OUR VALUE CHAIN</span>
+              <h2>Across the energy value chain.</h2>
             </div>
-            <span className="spotlight-kicker">{activeItem.subtitle}</span>
-            <h3>{activeItem.title}</h3>
-            <p>{activeItem.description}</p>
-            <p className="spotlight-detail">{activeItem.detail}</p>
-
-            <button
-              type="button"
-              className="spotlight-learn-more"
-              onClick={() => setPanelExpanded(!panelExpanded)}
-              aria-expanded={panelExpanded}
-            >
-              {panelExpanded ? "Show less" : "View key activities"}
-              <span>{panelExpanded ? "−" : "＋"}</span>
-            </button>
-
-            {panelExpanded && (
-              <div className="spotlight-expanded-content">
-                <h4>Key activities</h4>
-                <ul>
-                  {activeItem.activities.map((activity) => (
-                    <li key={activity}>{activity}</li>
-                  ))}
-                </ul>
+            <p>From identifying potential resources to connecting energy with markets, each stage builds on the one before it.</p>
+          </div>
+          <div className="spotlight-layout">
+            <div className="spotlight-navigation" aria-label="Energy value chain stages">
+              <div className="spotlight-track" />
+              {items.map((item, index) => (
+                <button key={item.number} type="button"
+                  className={"spotlight-nav-item " + (activeIndex === index ? "active" : "")}
+                  onClick={() => setActiveIndex(index)} aria-pressed={activeIndex === index}>
+                  <span className="spotlight-dot" />
+                  <span className="spotlight-step-number">{item.number}</span>
+                  <span className="spotlight-nav-copy"><span className="spotlight-nav-title">{item.title}</span></span>
+                  <span className="spotlight-nav-arrow" aria-hidden="true">→</span>
+                </button>
+              ))}
+            </div>
+            <article className="spotlight-panel" key={activeItem.number}>
+              <div className="spotlight-image" style={{ backgroundImage: "url(" + activeItem.image + ")" }}>
+                <span className="spotlight-image-number">STAGE {activeItem.number} <span>/ 04</span></span>
               </div>
-            )}
-
-            <div className="spotlight-panel-controls">
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveIndex(Math.max(0, activeIndex - 1));
-                  setPanelExpanded(false);
-                }}
-                disabled={activeIndex === 0}
-                aria-label="Previous value chain stage"
-              >
-                ← <span>Previous</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveIndex(Math.min(items.length - 1, activeIndex + 1));
-                  setPanelExpanded(false);
-                }}
-                disabled={activeIndex === items.length - 1}
-                aria-label="Next value chain stage"
-              >
-                <span>Next stage</span> →
-              </button>
+              <div className="spotlight-information">
+                <div className="spotlight-stage-progress"><span>VALUE CHAIN</span><span>{activeItem.number} — 04</span></div>
+                <span className="spotlight-kicker">{activeItem.subtitle}</span>
+                <h3>{activeItem.title}</h3>
+                <p>{activeItem.description}</p>
+                <p className="spotlight-detail">{activeItem.detail}</p>
+                <button type="button" className="spotlight-learn-more" onClick={() => setPanelExpanded(true)} aria-expanded="false">
+                  See More <span>→</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </>
+      ) : (
+        <div className="value-chain-detail-view">
+          <button type="button" className="value-chain-close" onClick={() => setPanelExpanded(false)} aria-label="Close expanded value chain information">
+            <span aria-hidden="true">×</span> Close
+          </button>
+          <div className="value-chain-detail-hero">
+            <div className="value-chain-detail-image" style={{ backgroundImage: "url(" + activeItem.image + ")" }} role="img" aria-label={activeItem.title + " oil and gas operations"} />
+            <div className="value-chain-detail-copy">
+              <div className="value-chain-detail-eyebrow">VALUE CHAIN <span>/</span> {activeItem.title.toUpperCase()}</div>
+              <div className="value-chain-detail-count">{activeItem.number} — 04</div>
+              <h2>{activeItem.title}</h2>
+              <p>{activeItem.description}</p>
+              <blockquote>{activeItem.detail}</blockquote>
+            </div>
+            <div className="value-chain-detail-column">
+              <h3>Key activities</h3>
+              <ul>{activeItem.activities.map((activity) => <li key={activity}>{activity}</li>)}</ul>
+            </div>
+            <div className="value-chain-detail-column deliverables">
+              <h3>Typical outputs</h3>
+              <ul>{activeItem.outputs.map((output) => <li key={output}>{output}</li>)}</ul>
             </div>
           </div>
-        </article>
-      </div>
+          <div className="value-chain-focus-grid">
+            {activeItem.activities.slice(0, 4).map((activity, index) => (
+              <article className="value-chain-focus-card" key={activity}>
+                <span className="value-chain-focus-icon" aria-hidden="true">{["⌖", "▱", "▥", "♜"][index]}</span>
+                <div><h3>{activity}</h3><p>{activeItem.detail}</p></div>
+              </article>
+            ))}
+          </div>
+          <div className="value-chain-detail-footer">
+            <button type="button" onClick={() => setActiveIndex(Math.max(0, activeIndex - 1))} disabled={activeIndex === 0}>← Previous stage</button>
+            <div className="value-chain-detail-pagination" aria-label={"Stage " + activeItem.number + " of 04"}>
+              {items.map((item, index) => <button key={item.number} type="button" className={index === activeIndex ? "active" : ""} onClick={() => setActiveIndex(index)} aria-label={"View " + item.title} />)}
+            </div>
+            <button type="button" onClick={() => setActiveIndex(Math.min(items.length - 1, activeIndex + 1))} disabled={activeIndex === items.length - 1}>Next stage →</button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
