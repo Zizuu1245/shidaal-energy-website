@@ -334,7 +334,7 @@ function ValueChain() {
             <button
               key={item.number}
               type="button"
-              className={\`spotlight-nav-item \${activeIndex === index ? "active" : ""}\`}
+              className={`spotlight-nav-item ${activeIndex === index ? "active" : ""}`}
               onClick={() => {
                 setActiveIndex(index);
                 setPanelExpanded(false);
