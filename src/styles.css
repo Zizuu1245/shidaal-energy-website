@@ -1345,3 +1345,174 @@ a {
 @media (prefers-reduced-motion: reduce) {
   .operation-card, .operation-card-link { transition: none; }
 }
+
+
+/* OPERATIONS — reliable image layout and hover-revealed segment detail */
+.operation-cards {
+  align-items: stretch;
+  perspective: 1200px;
+}
+.operation-card {
+  min-height: 535px;
+  isolation: isolate;
+  transform-origin: center center;
+}
+.operation-card-image {
+  display: block;
+  width: 100%;
+  height: 260px;
+  min-height: 260px;
+  flex: 0 0 260px;
+  object-fit: cover;
+  object-position: center;
+  background: #0b3448;
+  transition: height .35s ease, filter .35s ease, transform .55s ease;
+}
+.operation-card-shade {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 auto;
+  height: 310px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(2,15,25,.04) 34%, rgba(2,19,31,.78) 100%);
+}
+.operation-card-content {
+  z-index: 1;
+  margin-top: -2px;
+  padding-top: 0;
+}
+.operation-card-number {
+  display: block;
+  margin-bottom: 5px;
+  color: #00d8d0;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+.operation-card-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .38s ease, opacity .3s ease, margin .3s ease;
+  width: 100%;
+}
+.operation-card-more-label {
+  margin-bottom: 11px;
+  color: #00d8d0;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+.operation-card-more ul {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.operation-card-more li {
+  position: relative;
+  padding-left: 18px;
+  color: rgba(245,250,252,.92);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.operation-card-more li::before {
+  content: "";
+  position: absolute;
+  top: .55em;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #00d8d0;
+  box-shadow: 0 0 8px rgba(0,216,208,.5);
+}
+.operation-card-more .operation-card-note {
+  margin: 13px 0 18px;
+  padding: 10px 0 0 13px;
+  border-left: 2px solid rgba(0,216,208,.75);
+  color: rgba(215,235,241,.7);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.operation-card-corner-number {
+  position: absolute;
+  z-index: 2;
+  top: 17px;
+  right: 18px;
+  color: rgba(255,255,255,.9);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 8px rgba(0,0,0,.55);
+}
+.operation-card:hover,
+.operation-card:focus,
+.operation-card:focus-within {
+  transform: translateY(-7px) scale(1.025);
+  border-color: #00f0e5;
+  box-shadow: 0 0 0 1px rgba(0,220,213,.22), 0 20px 48px rgba(0,0,0,.35), 0 0 34px rgba(0,211,204,.19);
+  z-index: 3;
+}
+.operation-card:hover .operation-card-image,
+.operation-card:focus .operation-card-image,
+.operation-card:focus-within .operation-card-image {
+  filter: saturate(1.13) brightness(1.05);
+  transform: scale(1.035);
+}
+.operation-card:hover .operation-card-more,
+.operation-card:focus .operation-card-more,
+.operation-card:focus-within .operation-card-more {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  max-height: 260px;
+  margin-top: 2px;
+}
+.operation-card:hover .operation-card-link,
+.operation-card:focus .operation-card-link,
+.operation-card:focus-within .operation-card-link {
+  margin-top: 14px;
+}
+.operations-disclaimer {
+  max-width: 1600px;
+  margin: 22px auto 0;
+  color: rgba(213,232,238,.58);
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: .2px;
+}
+.operation-card:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+@media (hover: none) {
+  .operation-card-more {
+    opacity: 1;
+    max-height: 260px;
+    margin-top: 2px;
+  }
+}
+@media (max-width: 1050px) {
+  .operation-card { min-height: 535px; }
+  .operation-card-image { height: 230px; min-height: 230px; flex-basis: 230px; }
+  .operation-card:hover,
+  .operation-card:focus,
+  .operation-card:focus-within { transform: translateY(-3px); }
+}
+@media (max-width: 760px) {
+  .operation-card { min-height: 0; }
+  .operation-card-image { height: 245px; min-height: 245px; flex-basis: 245px; }
+  .operation-card-more { opacity: 1; max-height: 260px; margin-top: 2px; }
+  .operation-card:hover .operation-card-more,
+  .operation-card:focus .operation-card-more,
+  .operation-card:focus-within .operation-card-more { max-height: 260px; }
+  .operation-card:hover,
+  .operation-card:focus,
+  .operation-card:focus-within { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .operation-card, .operation-card-image, .operation-card-more { transition: none; }
+}
