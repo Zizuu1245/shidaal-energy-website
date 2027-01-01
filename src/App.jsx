@@ -124,29 +124,58 @@ function Hero() {
 
 
 function Operations() {
+  const operationItems = [
+    {
+      number: "01",
+      title: "Upstream",
+      icon: "♜",
+      image: "https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=1400&q=90",
+      description: "Explore, appraise and develop Somalia’s hydrocarbon resources, from basin evaluation to commercial discovery."
+    },
+    {
+      number: "02",
+      title: "Midstream",
+      icon: "⌘",
+      image: "https://images.unsplash.com/photo-1513828583688-c52646b8b5c3?auto=format&fit=crop&w=1400&q=90",
+      description: "Transport, store and process hydrocarbons through reliable and efficient infrastructure that connects production to markets."
+    },
+    {
+      number: "03",
+      title: "Downstream",
+      icon: "▣",
+      image: "https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&w=1400&q=90",
+      description: "Refine, market and distribute high-quality fuels and energy products to meet Somalia’s growing demand and regional markets."
+    }
+  ];
+
   return (
     <section className="operations section-pad" id="operations" data-segment="04">
-      <div className="operations-intro">
-        <SectionLabel>OUR OPERATIONS</SectionLabel>
-        <h2>A focused and integrated energy platform.</h2>
+      <div className="operations-heading">
+        <div className="operations-intro">
+          <SectionLabel>OUR OPERATIONS</SectionLabel>
+          <h2>A focused and integrated energy platform.</h2>
+        </div>
+        <p className="operations-summary">
+          From exploration to the delivery of refined products, we operate across the full energy value chain to unlock Somalia’s resources and create long-term value.
+        </p>
       </div>
 
       <div className="operation-cards">
-        {operations.map((item) => (
-          <a
-            className="operation-card"
-            href="#assets"
-            key={item.title}
-            style={{ backgroundImage: `url("${item.image}")` }}
-          >
-            <div className="operation-card-overlay">
-              <div>
+        {operationItems.map((item) => (
+          <article className="operation-card" key={item.number}>
+            <div className="operation-card-image" style={{ backgroundImage: "url(" + item.image + ")" }} role="img" aria-label={item.title + " oil and gas operations"} />
+            <div className="operation-card-content">
+              <div className="operation-card-title-row">
+                <span className="operation-card-icon" aria-hidden="true">{item.icon}</span>
+                <span className="operation-card-title-divider" />
                 <h3>{item.title}</h3>
-                <small>{item.description}</small>
               </div>
-              <span>→</span>
+              <p>{item.description}</p>
+              <a className="operation-card-link" href="#assets" aria-label={"Learn more about " + item.title}>
+                Learn More <span aria-hidden="true">→</span>
+              </a>
             </div>
-          </a>
+          </article>
         ))}
       </div>
     </section>
