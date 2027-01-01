@@ -126,31 +126,25 @@ function Hero() {
 function Operations() {
   const operationItems = [
     {
-      number: "01",
-      title: "Upstream",
-      icon: "♜",
-      image: "https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=1600&q=90",
+      number: "01", title: "Upstream", icon: "♜",
+      image: "https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=1400&q=90",
       description: "Explore, appraise and develop Somalia’s hydrocarbon resources, from basin evaluation to commercial discovery.",
-      focus: ["Basin evaluation and geological studies", "Seismic surveys and prospect appraisal", "Exploration drilling and resource assessment"],
-      note: "The search for, evaluation and production of oil and natural gas."
+      focus: [{ icon: "⌁", label: "Exploration & Appraisal" }, { icon: "♜", label: "Development & Production" }, { icon: "▱", label: "Reservoir Management" }],
+      note: "Exploration and production"
     },
     {
-      number: "02",
-      title: "Midstream",
-      icon: "⌘",
-      image: "https://images.unsplash.com/photo-1513828583688-c52646b8b5c3?auto=format&fit=crop&w=1600&q=90",
+      number: "02", title: "Midstream", icon: "♧",
+      image: "https://images.unsplash.com/photo-1513828583688-c52646b8b5c3?auto=format&fit=crop&w=1400&q=90",
       description: "Transport, store and process hydrocarbons through reliable and efficient infrastructure that connects production to markets.",
-      focus: ["Pipelines and transportation systems", "Storage terminals and logistics", "Gas gathering and processing facilities"],
-      note: "The infrastructure that moves and handles hydrocarbons between production and markets."
+      focus: [{ icon: "♧", label: "Pipelines & Transportation" }, { icon: "▤", label: "Storage Terminals" }, { icon: "▥", label: "Gas Processing & Treatment" }],
+      note: "Transportation, storage and processing"
     },
     {
-      number: "03",
-      title: "Downstream",
-      icon: "▣",
-      image: "https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&w=1600&q=90",
+      number: "03", title: "Downstream", icon: "▣",
+      image: "https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&w=1400&q=90",
       description: "Refine, market and distribute high-quality fuels and energy products to meet Somalia’s growing demand and regional markets.",
-      focus: ["Refining and product manufacturing", "Fuel marketing and distribution", "Wholesale, retail and customer supply"],
-      note: "The conversion, marketing and delivery of energy products to end users."
+      focus: [{ icon: "▥", label: "Refining & Processing" }, { icon: "▣", label: "Fuel Distribution" }, { icon: "▤", label: "Marketing & Retail" }],
+      note: "Refining, marketing and distribution"
     }
   ];
 
@@ -169,37 +163,32 @@ function Operations() {
       <div className="operation-cards">
         {operationItems.map((item) => (
           <article className="operation-card" key={item.number} tabIndex={0}>
-            <img
-              className="operation-card-image"
-              src={item.image}
-              alt={item.title + " oil and gas operations"}
-              loading="lazy"
-              onError={(event) => {
-                event.currentTarget.style.display = "none";
-                event.currentTarget.parentElement.classList.add("operation-card-image-fallback");
-              }}
-            />
-            <div className="operation-card-shade" />
+            <div className="operation-card-visual">
+              <img className="operation-card-image" src={item.image} alt={item.title + " oil and gas operations"} loading="lazy" />
+              <span className="operation-card-corner-number" aria-hidden="true">{item.number}</span>
+            </div>
             <div className="operation-card-content">
               <div className="operation-card-title-row">
                 <span className="operation-card-icon" aria-hidden="true">{item.icon}</span>
                 <span className="operation-card-title-divider" />
-                <div>
-                  <span className="operation-card-number">SEGMENT {item.number}</span>
-                  <h3>{item.title}</h3>
-                </div>
+                <div><h3>{item.title}</h3></div>
               </div>
               <p>{item.description}</p>
-              <div className="operation-card-more">
-                <span className="operation-card-more-label">AREAS OF ACTIVITY</span>
-                <ul>{item.focus.map((focus) => <li key={focus}>{focus}</li>)}</ul>
-                <p className="operation-card-note">{item.note}</p>
+              <div className="operation-focus-strip" aria-label={item.title + " areas of activity"}>
+                {item.focus.map((focus) => (
+                  <div className="operation-focus-item" key={focus.label}>
+                    <span aria-hidden="true">{focus.icon}</span>
+                    <strong>{focus.label}</strong>
+                  </div>
+                ))}
               </div>
-              <a className="operation-card-link" href="#assets" aria-label={"Learn more about " + item.title}>
-                Explore Segment <span aria-hidden="true">→</span>
+              <a className="operation-card-link" href="#assets" aria-label={"Explore " + item.title}>
+                Explore {item.title} <span aria-hidden="true">→</span>
               </a>
+              <div className="operation-card-hover-detail" aria-hidden="true">
+                <span>SEGMENT {item.number}</span><p>{item.note}</p>
+              </div>
             </div>
-            <span className="operation-card-corner-number" aria-hidden="true">{item.number}</span>
           </article>
         ))}
       </div>
