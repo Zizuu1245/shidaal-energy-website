@@ -353,7 +353,7 @@ function ValueChain() {
           <div className="spotlight-sequence-note">SELECT A STAGE TO EXPLORE</div>
         </div>
 
-        <article className={\`spotlight-panel \${panelExpanded ? "panel-expanded" : ""}\`} key={activeItem.number}>
+        <article className={`spotlight-panel ${panelExpanded ? "panel-expanded" : ""}`} key={activeItem.number}>
           <div
             className="spotlight-image"
             style={{ backgroundImage: \`url("\${activeItem.image}")\` }}
